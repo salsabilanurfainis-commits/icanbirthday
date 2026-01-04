@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 19th Birthday Love!</title>
+    <!-- Import Font yang Romantis dan Modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Icon Library -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* --- CSS STYLING --- */
+        :root {
+            --primary-pink: #ffaddb;
+            --dark-pink: #db5a9c;
+            --soft-white: #fffdfd;
+            --text-color: #555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffe6fa 0%, #ffffff 100%);
+            color: var(--text-color);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Halaman Pembuka (Landing) */
+        #landing-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #fff0f5, #ffcce6);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            transition: transform 1s ease-in-out, opacity 1s ease;
+        }
+
+        .gift-box {
+            font-size: 80px;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 10px 10px rgba(219, 90, 156, 0.3));
+        }
+
+        .tap-text {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: var(--dark-pink);
+            font-weight: 500;
+        }
+
+        /* Halaman Utama (Main Content) */
+        #main-content {
+            display: none; /* Disembunyikan dulu */
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            padding-bottom: 50px;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--dark-pink);
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.8);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #888;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        /* Kartu Ucapan */
+        .card {
+            background: var(--soft-white);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(219, 90, 156, 0.15);
+            border: 2px solid #fff;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        .card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Galeri Foto Sederhana */
+        .photo-frame {
+            width: 100%;
+            height: 350px;
+            background-color: #eee;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 15px;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none; /* Hide images initially */
+        }
+        
+        .photo-frame img.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .gallery-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: background 0.3s;
+            box-shadow: 0 4px 10px rgba(255, 173, 219, 0.5);
+        }
+
+        .btn:hover {
+            background-color: var(--dark-pink);
+            transform: scale(1.05);
+        }
+
+        /* Timeline Badge */
+        .badge {
+            display: inline-block;
+            background: #ffe6fa;
+            color: var(--dark-pink);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        /* Musik Player UI (Sekarang Fungsional) */
+        .music-player {
+            background: white;
+            padding: 15px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            cursor: pointer; /* Menunjukkan bisa diklik */
+            transition: transform 0.2s;
+            border: 1px solid #ffe6fa;
+        }
+
+        .music-player:active {
+            transform: scale(0.95);
+        }
+
+        .play-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--dark-pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            /* Animation dihapus defaultnya, nanti ditambahkan via JS saat play */
+        }
+
+        .play-icon.playing {
+            animation: pulse 2s infinite;
+        }
+
+        /* Pesan Panjang */
+        .love-letter {
+            font-style: italic;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        /* Canvas Confetti */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Animasi */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(219, 90, 156, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(219, 90, 156, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(219, 90, 156, 0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Floating Hearts Background */
+        .bg-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .heart-bg {
+            position: absolute;
+            color: rgba(255, 173, 219, 0.2);
+            font-size: 20px;
+            animation: floatUp 15s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Canvas untuk Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Background Hearts -->
+    <div class="bg-hearts" id="bg-hearts"></div>
+
+    <!-- AUDIO PLAYER ELEMENT (Tersembunyi) -->
+    <!-- GANTI link 'src' di bawah ini dengan link lagu MP3 pilihanmu -->
+    <!-- Contoh sumber lagu: Link langsung dari hosting file atau link public MP3 -->
+    <audio id="bg-music" loop>
+        <source src="https://drive.google.com/file/d/1rHLGZdj5ycNtIAQJJHO4IiLOx2jbVSS4/view?usp=drive_link" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <!-- 1. Halaman Pembuka -->
+    <div id="landing-page">
+        <div class="gift-box" onclick="openGift()">
+            🎁
+        </div>
+        <div class="tap-text">Ketuk kado ini, Sayang...</div>
+    </div>
+
+    <!-- 2. Konten Utama -->
+    <div id="main-content">
+        <div class="container">
+            
+            <!-- Tombol Musik (Sekarang berfungsi sebagai tombol Play/Pause) -->
+            <div class="music-player" onclick="toggleMusic()">
+                <div class="play-icon" id="music-icon"><i data-lucide="play"></i></div>
+                <div style="text-align: left;">
+                    <div style="font-size: 0.8rem; color: #888;">Klik untuk Play/Pause 🎵</div>
+                    <div style="font-weight: 600; color: var(--dark-pink);">Best Song for You</div>
+                </div>
+            </div>
+
+            <h1 class="bounce-in">Happy Birthday<br>Love!</h1>
+            <p class="subtitle">Special 19th</p>
+
+            <!-- Kartu 1: Foto -->
+            <div class="card">
+                <div class="badge">Kenangan dari 2021 ❤️</div>
+                <div class="photo-frame">
+                    <!-- GANTI LINK GAMBAR DI BAWAH INI DENGAN FOTO KALIAN -->
+                    <!-- Gunakan link gambar asli (contoh: dari google drive publik atau imgur) -->
+                    <img src="https://drive.google.com/file/d/1kA4rk8J_N1j8v0HUohEDmiENP5cG3Ud7/view?usp=sharing" class="active" alt="Inget ga? Waktu kita masih main game ini sampe malem wkwk">
+                    <img src="https://drive.google.com/file/d/1bHYHSEesA189sPiQQ_zIZ8qIc7lFwKs5/view?usp=sharing" alt="First fotbar kitaa">
+                    <img src="https://drive.google.com/file/d/1M5HWyB9lNiKIHF0oRy9GlVLDU2z43Vkx/view?usp=sharing" alt="Gak kerasa dah SMA, next foto with almet hihi">
+                </div>
+                <div class="gallery-controls">
+                    <button class="btn" onclick="prevSlide()">❮ Prev</button>
+                    <button class="btn" onclick="nextSlide()">Next ❯</button>
+                </div>
+                <p style="font-size: 0.9rem; margin-top: 10px; color: #888;">Geser untuk melihat kenangan kita</p>
+            </div>
+
+            <!-- Kartu 2: Ucapan Pendek -->
+            <div class="card">
+                <h2 style="color: var(--dark-pink); margin-bottom: 15px; font-family: 'Dancing Script'; font-size: 2.5rem;">Enjoy ur 19th!</h2>
+                <p>Selamat ulang tahun yang ke-19, Ican Semoga tahun ini membawa lebih banyak kebahagiaan, kedewasaan, dan tawa dalam hidupmu.</p>
+            </div>
+
+            <!-- Kartu 3: Surat Cinta -->
+            <div class="card">
+                <i data-lucide="heart" style="color: var(--dark-pink); width: 40px; height: 40px; margin-bottom: 10px;"></i>
+                <div class="love-letter">
+                    "Arigatoo udah nemenin aku dari tahun 2021 sampai sekarang Nggak kerasa waktu berjalan sangat cepat saat bersamamu. Aku bersyukur kamu lahir ke dunia ini dan menjadi bagian dari kisah kasih hidupku. Tetaplah menjadi ican yang luar biasa."
+                    <br><br>
+                    <strong>I Love You!</strong>
+                </div>
+            </div>
+
+            <!-- Tombol Pesan WhatsApp (Opsional) -->
+            <button class="btn" style="width: 100%; margin-top: 20px;" onclick="kirimPesan()">
+                Kirim Pesan ke Encaa 💌
+            </button>
+
+            <footer>
+                <p>Dibuat dengan effort cinta dari enca.</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Inisialisasi Icon Lucide
+        lucide.createIcons();
+
+        /* --- LOGIKA MUSIK (FIXED) --- */
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            const iconContainer = document.getElementById('music-icon');
+            
+            if (music.paused) {
+                music.play();
+                iconContainer.classList.add('playing');
+                // Paksa render ulang icon dengan HTML baru
+                iconContainer.innerHTML = '<i data-lucide="pause"></i>';
+            } else {
+                music.pause();
+                iconContainer.classList.remove('playing');
+                // Paksa render ulang icon dengan HTML baru
+                iconContainer.innerHTML = '<i data-lucide="play"></i>';
+            }
+            // Refresh icon agar perubahan terlihat
+            lucide.createIcons();
+        }
+
+        /* --- LOGIKA NAVIGASI & ANIMASI --- */
+
+        function openGift() {
+            const landing = document.getElementById('landing-page');
+            const mainContent = document.getElementById('main-content');
+            const music = document.getElementById('bg-music');
+            
+            // Coba putar musik otomatis saat kado dibuka (User interaction trigger)
+            // Catatan: Beberapa browser mungkin tetap memblokir jika tidak dianggap interaksi langsung ke audio
+            music.play().then(() => {
+                const iconContainer = document.getElementById('music-icon');
+                iconContainer.classList.add('playing');
+                iconContainer.innerHTML = '<i data-lucide="pause"></i>';
+                lucide.createIcons();
+            }).catch(error => {
+                console.log("Autoplay blocked, user must click play button manually.");
+            });
+
+            // Animasi transisi
+            landing.style.opacity = '0';
+            landing.style.transform = 'scale(1.5)';
+            
+            setTimeout(() => {
+                landing.style.display = 'none';
+                mainContent.style.display = 'block';
+                
+                // Trigger animasi fade in konten
+                setTimeout(() => {
+                    mainContent.style.opacity = '1';
+                    revealCards();
+                    startConfetti(); // Mulai confetti
+                }, 100);
+            }, 800);
+        }
+
+        // Animasi Scroll untuk Kartu
+        function revealCards() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.classList.add('visible');
+                }, index * 300); // Muncul satu per satu
+            });
+        }
+
+        // Galeri Foto
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.photo-frame img');
+
+        function showSlide(n) {
+            slides.forEach(img => img.classList.remove('active'));
+            if (n >= slides.length) slideIndex = 0;
+            if (n < 0) slideIndex = slides.length - 1;
+            slides[slideIndex].classList.add('active');
+        }
+
+        function nextSlide() {
+            slideIndex++;
+            showSlide(slideIndex);
+        }
+
+        function prevSlide() {
+            slideIndex--;
+            showSlide(slideIndex);
+        }
+
+        // Kirim WA
+        function kirimPesan() {
+            // Ganti nomor HP di bawah ini, format: 628xxxxx
+            const nomorHP = "6282246683860"; 
+            const pesan = "Makasih encaa untuk webnya, ican suka banget!, yuk aku beliin es krim ❤️";
+            window.open(`https://wa.me/${nomorHP}?text=${encodeURIComponent(pesan)}`, '_blank');
+        }
+
+        /* --- BACKGROUND HEARTS ANIMATION --- */
+        function createHearts() {
+            const container = document.getElementById('bg-hearts');
+            const heartCount = 20;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-bg');
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        /* --- CONFETTI EFFECT (Simple JS) --- */
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let confetti = [];
+        const confettiCount = 300;
+        const gravity = 0.5;
+        const terminalVelocity = 5;
+        const drag = 0.075;
+        const colors = [
+        { front: 'red', back: 'darkred' },
+        { front: 'green', back: 'darkgreen' },
+        { front: 'blue', back: 'darkblue' },
+        { front: 'yellow', back: 'darkyellow' },
+        { front: 'orange', back: 'darkorange' },
+        { front: 'pink', back: 'darkpink' },
+        { front: 'purple', back: 'darkpurple' },
+        { front: 'turquoise', back: 'darkturquoise' }];
+
+
+        resizeCanvas = () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        };
+        window.addEventListener('resize', resizeCanvas, false);
+
+        initConfetti = () => {
+            for (let i = 0; i < confettiCount; i++) {
+                confetti.push({
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    dimensions: { x: Math.random() * 10, y: Math.random() * 10 },
+                    position: { x: Math.random() * canvas.width, y: canvas.height - 1 },
+                    rotation: Math.random() * 2 * Math.PI,
+                    scale: { x: 1, y: 1 },
+                    velocity: { x: Math.random() * 50 - 25, y: Math.random() * -50 }
+                });
+            }
+        };
+
+        renderConfetti = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            confetti.forEach((confetto, index) => {
+                let width = confetto.dimensions.x * confetto.scale.x;
+                let height = confetto.dimensions.y * confetto.scale.y;
+
+                ctx.translate(confetto.position.x, confetto.position.y);
+                ctx.rotate(confetto.rotation);
+
+                confetto.velocity.x -= confetto.velocity.x * drag;
+                confetto.velocity.y = Math.min(confetto.velocity.y + gravity, terminalVelocity);
+                confetto.velocity.x += Math.random() > 0.5 ? Math.random() : -Math.random();
+
+                confetto.position.x += confetto.velocity.x;
+                confetto.position.y += confetto.velocity.y;
+
+                if (confetto.position.y >= canvas.height) confetti.splice(index, 1);
+
+                if (confetto.position.x > canvas.width) confetto.position.x = 0;
+                if (confetto.position.x < 0) confetto.position.x = canvas.width;
+
+                ctx.fillStyle = confetto.scale.y > 0 ? confetto.color.front : confetto.color.back;
+                ctx.fillRect(-width / 2, -height / 2, width, height);
+
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+            });
+
+            if (confetti.length > 0) window.requestAnimationFrame(renderConfetti);
+        };
+
+        function startConfetti() {
+            initConfetti();
+            renderConfetti();
+        }
+    </script>
+</body>
+</html>
